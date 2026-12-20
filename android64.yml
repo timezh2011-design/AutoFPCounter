@@ -8,17 +8,21 @@ on:
 
 jobs:
   build-android64:
-    name: Build Android 64-bit
+    name: Android 64-bit
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Build Geode mod
+      - name: Build Geode mod with stable SDK
         id: build
         uses: geode-sdk/build-geode-mod@main
         with:
+          sdk: latest
+          cli: latest
           target: Android64
+          build-config: Release
+          path: ./
 
       - name: Upload Android .geode
         uses: actions/upload-artifact@v4
